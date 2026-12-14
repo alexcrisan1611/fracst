@@ -902,7 +902,7 @@ impl VideoPanel {
             ui.colored_label(theme::colours().error, e);
         }
         if let Some(tex) = &self.preview {
-            let size = tex.size_vec2();
+            let size = tex.resolution_vec2();
             let width = ui.available_width().min(size.x * 1.5);
             ui.image((tex.id(), size * (width / size.x)));
         }

@@ -12,10 +12,10 @@ publish = false
 fracst-core.workspace = true
 # The light OpenGL renderer and no bundled fallback fonts (Inter covers
 # every screen): wgpu would more than double the download.
-eframe = { version = "0.37", default-features = false, features = ["glow", "accesskit"] }
+eframe = { version = "0.38", default-features = false, features = ["glow", "accesskit"] }
 rfd.workspace = true
 raw-window-handle = "0.6"
-windows-sys = { version = "0.61", features = [
+windows-sys = { version = "0.101", features = [
     "Win32_Foundation",
     "Win32_Graphics_Dwm",
     "Win32_System_Registry",

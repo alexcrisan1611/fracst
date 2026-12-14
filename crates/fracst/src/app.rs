@@ -1432,8 +1432,9 @@ impl eframe::App for App {
             ctx.request_repaint();
         } else if settled && let Some(path) = self.screenshot_to.take() {
             ctx.request_screenshot(move |img| {
-                let rgba: Vec<u8> = img.pixels.iter().flat_map(|c| c.to_array()).collect();
-                let _ = fracst_core::image::save_png(&path, &rgba, img.size[0] as u32, img.size[1] as u32, None);
+                let rgba: Vec<u8> = img.pixels().iter().flat_map(|c| c.to_array()).collect();
+                let [w, h] = img.resolution();
+                let _ = fracst_core::image::save_png(&path, &rgba, w as u32, h as u32, None);
                 std::process::exit(0);
             });
             self.screenshot_frames = 60;

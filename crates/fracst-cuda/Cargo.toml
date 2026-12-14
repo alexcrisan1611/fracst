@@ -18,4 +18,4 @@ rayon.workspace = true
 cudarc = { version = "0.19", default-features = false, features = ["std", "driver", "nvrtc", "dynamic-loading", "cuda-12080"] }
 
 [build-dependencies]
-cc = { version = "1.2", optional = true }
+cc = { version = "1.14", optional = true }

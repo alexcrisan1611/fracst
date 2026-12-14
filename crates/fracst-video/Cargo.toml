@@ -18,4 +18,4 @@ sha2 = "0.11"
 zip = { version = "9", default-features = false, features = ["deflate"] }
 
 [target.'cfg(unix)'.dependencies]
-libc = "0.2"
+libc = "1.0.0-alpha.5"

@@ -283,7 +283,7 @@ fn visuals(scheme: Scheme, accent: Color32) -> egui::Visuals {
     v.extreme_bg_color = c.field;
     v.text_edit_bg_color = Some(c.field);
     v.faint_bg_color = c.stripe;
-    v.code_bg_color = c.code;
+    v.code.bg_color = c.code;
     v.warn_fg_color = c.warn;
     v.error_fg_color = c.error;
     v.collapsing_header_frame = false;

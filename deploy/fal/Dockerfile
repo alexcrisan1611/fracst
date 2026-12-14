@@ -20,7 +20,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 # NVRTC compiles the kernels for whichever GPU the container lands on. The
 # driver (libcuda) comes from the host through the NVIDIA container runtime.
-RUN pip install --no-cache-dir "nvidia-cuda-nvrtc-cu12==12.9.*" "websockets>=13,<16"
+RUN pip install --no-cache-dir "nvidia-cuda-nvrtc-cu12==12.9.*" "websockets>=13,<18"
 ENV NVIDIA_VISIBLE_DEVICES=all \
     NVIDIA_DRIVER_CAPABILITIES=compute,utility \
     LD_LIBRARY_PATH=/usr/local/lib/python3.11/site-packages/nvidia/cuda_nvrtc/lib
