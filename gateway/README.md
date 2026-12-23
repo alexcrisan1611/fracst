@@ -6,21 +6,21 @@ Your Modal or fal token stays here, as a secret. It relays the fracst
 protocol unchanged.
 
 ```
-npm install
-npx wrangler login
+bun install
+bunx wrangler login
 # in wrangler.jsonc: "UPSTREAM_URL": "wss://<workspace>--fracst.modal.run"
-npx wrangler secret put MODAL_KEY        # a Modal proxy auth token
-npx wrangler secret put MODAL_SECRET
+bunx wrangler secret put MODAL_KEY        # a Modal proxy auth token
+bunx wrangler secret put MODAL_SECRET
 # (or for fal: "FAL_APP": "<your-fal-user>/fracst" and FAL_KEY)
-npx wrangler secret put ADMIN_TOKEN
-npx wrangler deploy
+bunx wrangler secret put ADMIN_TOKEN
+bunx wrangler deploy
 
 FRACST_GATEWAY=https://fracst-gateway.<sub>.workers.dev FRACST_ADMIN_TOKEN=... \
-  npm run keys -- create alice --minutes 600
+  bun run keys create alice --minutes 600
 ```
 
 See [docs/remote.md](../docs/remote.md#sharing-it-the-cloudflare-gateway)
-for the whole setup, limits and local testing (`npm run dev`, `npm run smoke`).
+for the whole setup, limits and local testing (`bun run dev`, `bun run smoke`).
 
 - `src/index.ts`: routes, key checks, admin API.
 - `src/session.ts`: the per-connection Durable Object that relays to the GPU.

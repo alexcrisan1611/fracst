@@ -1,5 +1,5 @@
 // Smoke test against a running gateway with a fracst-server behind it:
-//   FRACST_GATEWAY=http://127.0.0.1:8787 FRACST_ADMIN_TOKEN=... node test/smoke.mjs
+//   FRACST_GATEWAY=http://127.0.0.1:8787 FRACST_ADMIN_TOKEN=... bun test/smoke.mjs
 // Checks keys, the per-key session limit, relaying the server's hello, and
 // that revoking a key ends its open sessions at their next check-in.
 

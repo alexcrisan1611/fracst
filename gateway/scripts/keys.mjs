@@ -1,8 +1,8 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 // Manage fracst keys on a gateway.
 //
 //   FRACST_GATEWAY=https://fracst-gateway.<you>.workers.dev FRACST_ADMIN_TOKEN=... \
-//     node scripts/keys.mjs create alice [--minutes 600]
+//     bun scripts/keys.mjs create alice [--minutes 600]
 //
 // Commands: create <name> [--minutes N], list, revoke <name>, sessions,
 // selftest, bench.
@@ -12,7 +12,7 @@ const token = process.env.FRACST_ADMIN_TOKEN ?? "";
 const [command, ...rest] = process.argv.slice(2);
 
 function usage() {
-	console.error(`usage: node scripts/keys.mjs <command>
+	console.error(`usage: bun scripts/keys.mjs <command>
 
   create <name> [--minutes N]   new key, optionally limited to N GPU minutes a month
   list                          keys and this month's usage

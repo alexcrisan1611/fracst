@@ -1,4 +1,4 @@
-# Copy to .dev.vars for `npm run dev` (wrangler dev). Never commit .dev.vars.
+# Copy to .dev.vars for `bun run dev` (wrangler dev). Never commit .dev.vars.
 ADMIN_TOKEN=dev-admin-token
 # Relay to a local fracst-server instead of fal.ai:
 UPSTREAM_URL=ws://127.0.0.1:7878

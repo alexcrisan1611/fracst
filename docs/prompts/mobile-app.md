@@ -95,8 +95,8 @@ in snake_case.
 cargo build --release -p fracst-server -p fracst-cli
 target/release/fracst-server --listen 0.0.0.0:7878
 cd gateway && cp .dev.vars.example .dev.vars    # ADMIN_TOKEN, UPSTREAM_URL=ws://127.0.0.1:7878
-npm install && npx wrangler dev --ip 0.0.0.0     # gateway on :8787
-FRACST_GATEWAY=http://127.0.0.1:8787 FRACST_ADMIN_TOKEN=dev-admin-token npm run keys -- create phone
+bun install && bunx wrangler dev --ip 0.0.0.0     # gateway on :8787
+FRACST_GATEWAY=http://127.0.0.1:8787 FRACST_ADMIN_TOKEN=dev-admin-token bun run keys create phone
 ```
 
 Without a GPU the server renders on the CPU. The app can't tell the

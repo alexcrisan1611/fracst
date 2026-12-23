@@ -192,14 +192,14 @@ Deploy the GPU server first (above). Then, with a Cloudflare account:
 
 ```
 cd gateway
-npm install
-npx wrangler login
+bun install
+bunx wrangler login
 #   in wrangler.jsonc, set "UPSTREAM_URL": "wss://<workspace>--fracst.modal.run"
-npx wrangler secret put MODAL_KEY      # the proxy auth token's id, wk-…
-npx wrangler secret put MODAL_SECRET   # and its secret, ws-…
+bunx wrangler secret put MODAL_KEY      # the proxy auth token's id, wk-…
+bunx wrangler secret put MODAL_SECRET   # and its secret, ws-…
 #   (for fal instead: "FAL_APP": "<your-fal-user>/fracst" and FAL_KEY)
-npx wrangler secret put ADMIN_TOKEN    # any long random string, for managing keys
-npx wrangler deploy
+bunx wrangler secret put ADMIN_TOKEN    # any long random string, for managing keys
+bunx wrangler deploy
 ```
 
 `wrangler deploy` prints the gateway's address,
@@ -210,11 +210,11 @@ npx wrangler deploy
 ```
 export FRACST_GATEWAY=https://fracst-gateway.<your-subdomain>.workers.dev
 export FRACST_ADMIN_TOKEN=<the ADMIN_TOKEN>
-npm run keys -- create alice --minutes 600   # a key with 10 GPU hours a month
-npm run keys -- list                         # usage this month
-npm run keys -- revoke alice
-npm run keys -- sessions                     # who is connected now
-npm run keys -- selftest                     # the GPU self-test on fal
+bun run keys create alice --minutes 600   # a key with 10 GPU hours a month
+bun run keys list                         # usage this month
+bun run keys revoke alice
+bun run keys sessions                     # who is connected now
+bun run keys selftest                     # the GPU self-test on fal
 ```
 
 Each key is shown once. In the app, the person enters
@@ -236,13 +236,13 @@ machine. Point it at a local fracst-server:
 fracst-server --listen 127.0.0.1:7878
 cd gateway
 cp .dev.vars.example .dev.vars          # ADMIN_TOKEN, and UPSTREAM_URL=ws://127.0.0.1:7878
-npm run dev                             # http://127.0.0.1:8787
-FRACST_GATEWAY=http://127.0.0.1:8787 FRACST_ADMIN_TOKEN=dev-admin-token npm run smoke
+bun run dev                             # http://127.0.0.1:8787
+FRACST_GATEWAY=http://127.0.0.1:8787 FRACST_ADMIN_TOKEN=dev-admin-token bun run smoke
 ```
 
 The smoke test checks key creation and refusal, the session limit, status
 messages before the server's hello, and that revoking a key ends its open
-sessions. `npm run keys -- create me` then gives a key for
+sessions. `bun run keys create me` then gives a key for
 `fracst-cli --remote ws://127.0.0.1:8787/stream --key fst_…`.
 
 ## On your own GPU machine
@@ -334,7 +334,7 @@ previews arrive 16 times faster. A lossy mode coloured on the server
   with the real `fracst-server` behind it.
 - **The gateway** was run under `wrangler dev` (the Workers runtime, with
   Durable Objects) between `fracst-cli` or the app and a real
-  `fracst-server`. Frames came through bit-identical, and `npm run smoke`
+  `fracst-server`. Frames came through bit-identical, and `bun run smoke`
   passes. A cold start was simulated by starting the server 12 seconds
   after the app connected.
 
