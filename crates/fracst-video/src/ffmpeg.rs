@@ -126,13 +126,15 @@ pub fn managed_path() -> Option<PathBuf> {
 }
 
 fn command(exe: &Path) -> Command {
-    let mut cmd = Command::new(exe);
+    let cmd = Command::new(exe);
     #[cfg(windows)]
-    {
+    let cmd = {
         // No console window flashing up from the GUI app.
         use std::os::windows::process::CommandExt;
+        let mut cmd = cmd;
         cmd.creation_flags(0x0800_0000);
-    }
+        cmd
+    };
     cmd
 }
 
