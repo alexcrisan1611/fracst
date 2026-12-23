@@ -14,7 +14,7 @@ fracst-core = { path = "crates/fracst-core" }
 rayon = "1.12"
 png = "0.18"
 clap = { version = "4.6", features = ["derive"] }
-eframe = "0.38"
+eframe = "0.38.1"
 rfd = "0.18"
 
 [profile.release]
